@@ -86,7 +86,7 @@ sequenceDiagram
         A->>D: Create order and order items transactionally
         A-->>U: Order result
     else Cart changed or confirmation invalid
-        A-->>U: Reject; request a fresh preview
+        A-->>U: Reject and request a fresh preview
     end
 ```
 
