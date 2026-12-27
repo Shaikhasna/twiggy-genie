@@ -1321,7 +1321,7 @@ function createTwiggyMcpServer(user: AuthenticatedUser) {
 
   server.registerTool(
     "get_menu",
-    
+
     {
       description:
         "Get a restaurant and its menu by restaurant ID.",
