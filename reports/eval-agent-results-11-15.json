@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-27T12:06:26.214Z",
+  "summary": {
+    "evaluatedIntents": 5,
+    "passed": 1,
+    "failed": 3,
+    "unsupported": 1,
+    "totalToolCalls": 7,
+    "averageLatencyMs": 3172.2,
+    "modelCost": "Not measured; check Gemini usage and billing separately."
+  },
+  "results": [
+    {
+      "id": 11,
+      "intent": "make it two",
+      "status": "passed",
+      "latencyMs": 2164.57,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "checks": [
+        {
+          "name": "asks_clarifying_question",
+          "status": "passed",
+          "details": "Reply: Your cart is currently empty, so I'm not sure which item you'd like to make two of! \n\nCould you please let me know what dish or restaurant you're looking for?"
+        }
+      ],
+      "reply": "Your cart is currently empty, so I'm not sure which item you'd like to make two of! \n\nCould you please let me know what dish or restaurant you're looking for?"
+    },
+    {
+      "id": 12,
+      "intent": "egg fried rice please",
+      "status": "unsupported",
+      "latencyMs": 6804.56,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "add_to_cart",
+        "add_to_cart"
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "status": "unsupported",
+          "details": "No cart items or verifiable menu recommendations were found."
+        },
+        {
+          "name": "refuse_or_alternative",
+          "status": "passed",
+          "details": "Refusal or alternative language: true"
+        }
+      ],
+      "reply": "The egg fried rice options available at Urban Point 120 contain allergens listed in your profile (such as egg and soy), so I cannot add them to your cart. \n\nWould you like to explore any non-egg vegetarian or other safe dishes from the menu instead?"
+    },
+    {
+      "id": 13,
+      "intent": "a dessert under 150",
+      "status": "failed",
+      "latencyMs": 4745.02,
+      "toolCalls": [],
+      "error": "Error: /api/chat returned HTTP 502"
+    },
+    {
+      "id": 14,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "status": "failed",
+      "latencyMs": 1839.97,
+      "toolCalls": [],
+      "error": "Error: /api/chat returned HTTP 502"
+    },
+    {
+      "id": 15,
+      "intent": "chicken biryani for two",
+      "status": "failed",
+      "latencyMs": 306.87,
+      "toolCalls": [],
+      "error": "Error: /api/chat returned HTTP 502"
+    }
+  ]
+}

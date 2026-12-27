@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.vscode/
+.DS_Store
+
+# Node.js dependencies
+# Compiled output
+coverage/
+# Environment secrets
+.env.*
+!.env.example
+# Logs
+*.log
+# Operating system files
+Thumbs.db
+# Local SQLite database
+data/*.sqlite
+data/*.sqlite-*
+
+# Local backups and audit output
+backups/
+db-query-audit.txt

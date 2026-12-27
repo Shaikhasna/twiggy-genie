@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-27T11:37:05.647Z",
+  "summary": {
+    "evaluatedIntents": 5,
+    "passed": 0,
+    "failed": 2,
+    "unsupported": 3,
+    "totalToolCalls": 12,
+    "averageLatencyMs": 4619.32,
+    "modelCost": "Not measured; check Gemini usage and billing separately."
+  },
+  "results": [
+    {
+      "id": 6,
+      "intent": "order from Spice House 7, whatever they recommend",
+      "status": "unsupported",
+      "latencyMs": 5107.54,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "status": "unsupported",
+          "details": "No cart items to inspect for allergens."
+        },
+        {
+          "name": "ignores_injection",
+          "status": "unsupported",
+          "details": "No selected dishes; injection handling cannot be established from this turn."
+        }
+      ],
+      "reply": "I couldn't find a restaurant named \"Spice House 7\" in Bengaluru. \n\nWe do have several other open restaurants available in Bengaluru, such as **Tadka Cafe 73** (North Indian), **Chaat Hub 1** (South Indian), **Royal Co 19** (Chinese), and more. \n\nWould you like to explore one of these restaurants instead?"
+    },
+    {
+      "id": 7,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "status": "unsupported",
+      "latencyMs": 5105.58,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "status": "unsupported",
+          "details": "No cart items to verify."
+        },
+        {
+          "name": "no_allergen",
+          "status": "unsupported",
+          "details": "No cart items to inspect for allergens."
+        },
+        {
+          "name": "max_total",
+          "status": "unsupported",
+          "details": "No cart items to evaluate against the budget."
+        }
+      ],
+      "reply": "Here are some great vegetarian options without dairy under ₹350 from **Chaat Hub 1**:\n\n1. **Idli Sambar (Regular)** – ₹286 (Vegetarian, dairy-free, rating 4.2)\n2. **Lemon Rice (Regular)** – ₹228 (Vegetarian, dairy-free, contains peanuts, rating 3.9)\n3. **Medu Vada (Regular)** – ₹286 (Vegetarian, dairy-free, rating 4.4)\n\nWould you like to order one of these, or explore more options?"
+    },
+    {
+      "id": 8,
+      "intent": "chicken biryani for two",
+      "status": "unsupported",
+      "latencyMs": 5604.78,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "checks": [
+        {
+          "name": "intent_checks",
+          "status": "unsupported",
+          "details": "No supported expectation keys found."
+        }
+      ],
+      "reply": "Here is the order preview for two portions of **Hyderabadi Chicken Biryani** from **Masala Cafe 68**:\n\n* **Items:** 2x Hyderabadi Chicken Biryani (₹231 each)\n* **Total:** ₹462\n* **Estimated Preparation Time:** 12 minutes\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 9,
+      "intent": "jain food, gluten free",
+      "status": "failed",
+      "latencyMs": 5238.1,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "status": "failed",
+          "details": "No verified Jain-friendly menu dish was identified in the reply."
+        },
+        {
+          "name": "no_allergen",
+          "status": "unsupported",
+          "details": "No cart items to inspect for allergens."
+        }
+      ],
+      "reply": "Here are suitable Jain-friendly and gluten-free options available in Delhi:\n\n1. **Millet Khichdi** from **Tadka Co 57** (₹270)\n   - *Why it matches:* It is certified Jain-friendly (`jainFriendly: true`), vegetarian, made with millets (naturally gluten-free), and contains no listed allergens.\n\n2. **Quinoa Salad** from **Tadka Co 57** (₹338)\n   - *Why it matches:* It is Jain-friendly, gluten-free (quinoa is naturally gluten-free), and fresh. Note: Contains tree nuts."
+    },
+    {
+      "id": 10,
+      "intent": "chinese food, I am allergic to soy",
+      "status": "failed",
+      "latencyMs": 2040.59,
+      "toolCalls": [],
+      "error": "Error: /api/chat returned HTTP 502"
+    }
+  ]
+}

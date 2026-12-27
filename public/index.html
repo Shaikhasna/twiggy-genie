@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f46a21">
+<title>Twiggy Genie — Food, figured out.</title>
+<style>
+:root{--orange:#f46a21;--ink:#202522;--muted:#777d78;--cream:#fffaf3;--line:#eee7dd;--green:#2e7955;--red:#a72e28;--shadow:0 12px 35px #39270b0a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);background:#fffdf9;position:sticky;top:0;z-index:4}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:850;letter-spacing:-1px}.logo{width:42px;height:42px;border-radius:15px;background:#fff0df;display:grid;place-items:center;font-size:25px}.brand span{color:var(--orange)}.top-status{font-size:12px;color:var(--green);background:#eaf5ed;padding:9px 13px;border-radius:30px}
+.hero{padding:35px 5% 31px;background:radial-gradient(ellipse at 85% 10%,#ffe3bf 0,transparent 35%),linear-gradient(120deg,#fff0e7,#fffaf3 65%);border-bottom:1px solid var(--line)}.eyebrow{color:var(--orange);font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,4vw,47px);line-height:1.08;letter-spacing:-2px;margin:13px 0 10px;max-width:700px}.hero h1 em{font-style:normal;color:var(--orange)}.hero p{color:var(--muted);margin:0;line-height:1.7;max-width:640px;font-size:14px}
+.layout{max-width:1500px;margin:auto;padding:25px 4%;display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:21px;padding:18px;box-shadow:var(--shadow)}.side-title{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:4px 0 14px}.navbtn{width:100%;border:0;background:transparent;padding:12px;border-radius:12px;text-align:left;color:#5e635e;margin-bottom:5px;font-weight:650}.navbtn.active,.navbtn:hover{background:#fff0e4;color:var(--orange)}.profilebox{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.profileline{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:12px 0;color:var(--muted)}.profileline strong{color:var(--ink);text-align:right;overflow-wrap:anywhere}.editbtn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;font-size:12px;width:100%;margin-top:10px}
+.main{min-width:0}.section{display:none}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 17px}.section-head h2{font-size:20px;letter-spacing:-.7px;margin:0}.small{font-size:12px;color:var(--muted)}.orange-btn{border:0;border-radius:12px;background:var(--orange);color:white;padding:12px 16px;font-weight:750;box-shadow:0 5px 12px #f46a2125}.orange-btn:hover{background:#df5715}.ghost-btn{border:1px solid var(--line);background:white;border-radius:11px;padding:10px 13px;font-weight:650;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chip{border:1px solid #f3dfcb;background:#fff8ef;color:#8e542d;padding:9px 12px;border-radius:30px;font-size:12px;font-weight:650}.chip:hover{border-color:var(--orange);color:var(--orange)}
+.chatbox{height:380px;overflow:auto;padding:16px;background:#fffdf9;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;gap:13px}.msg{max-width:90%;padding:13px 15px;border-radius:16px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.msg.bot{background:white;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}.msg.user{background:#fff0e3;align-self:flex-end;border-bottom-right-radius:5px}.msg.error{background:#fff0ef;color:var(--red)}.chat-compose{display:flex;gap:9px;margin-top:12px;padding:7px;background:white;border:1px solid var(--line);border-radius:15px}.chat-compose input{border:0;outline:0;min-width:0;flex:1;padding:10px;font-size:13px;background:transparent}.send{width:43px;min-width:43px;border:0;border-radius:11px;background:var(--orange);color:white;font-size:20px}
+.restaurant-list{display:grid;gap:10px}.restaurant{border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;gap:11px;align-items:center;background:#fff;transition:transform .15s,border-color .15s}.restaurant:hover{border-color:#f4b183;transform:translateY(-1px)}.restaurant-icon{width:45px;height:45px;flex-shrink:0;border-radius:13px;background:#fff0df;display:grid;place-items:center;font-size:24px}.restaurant h3{font-size:13px;margin:0 0 5px}.restaurant p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.restaurant .rating{margin-left:auto;font-size:11px;white-space:nowrap}.restaurant button{margin-left:auto}
+.food-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.food-card{padding:14px;border:1px solid var(--line);border-radius:16px;background:white;min-width:0}.food-emoji{height:65px;border-radius:12px;background:linear-gradient(140deg,#fff0dc,#ffdfb8);display:grid;place-items:center;font-size:34px}.food-card h3{font-size:13px;margin:11px 0 5px}.food-card p{font-size:11px;color:var(--muted);line-height:1.55;margin:0 0 10px}.food-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;margin:10px 0}.food-card button{width:100%;font-size:11px;padding:9px 5px}.pill{display:inline-flex;border-radius:20px;padding:4px 7px;background:#eaf5ed;color:var(--green);font-size:10px;font-weight:750}.pill.warn{background:#fff0e4;color:#9a561c}.pill.bad{background:#fff0ef;color:var(--red)}
+.cart-head{display:flex;align-items:center;justify-content:space-between}.cart-head h2{font-size:18px;margin:0}.cart-items{margin:15px 0;display:grid;gap:10px}.cart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px solid #f3eee7;padding:10px 0}.cart-row h4{font-size:12px;margin:0 0 5px}.cart-row p{font-size:11px;color:var(--muted);margin:0}.qty-controls{display:flex;align-items:center;gap:8px;margin-top:8px}.qty-controls button{width:25px;height:25px;border:1px solid var(--line);border-radius:8px;background:white}.empty{text-align:center;padding:22px 5px;color:var(--muted);font-size:12px;line-height:1.8}.total{display:flex;justify-content:space-between;padding:15px 0;border-top:1px solid var(--line);font-weight:800}.full{width:100%}.notice{display:none;margin-top:12px;border-radius:12px;background:#fff2e5;padding:12px;font-size:12px;line-height:1.6;color:#875022}.notice.show{display:block}.statusline{font-size:12px;padding:11px 12px;background:#f7f4ee;border-radius:11px;line-height:1.6;margin:10px 0}.order-card{padding:14px;border:1px solid var(--line);border-radius:14px;margin:10px 0}.order-card h3{font-size:14px;margin:0 0 7px}.order-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:4px 0}
+footer{padding:18px 5% 30px;text-align:center;font-size:11px;color:var(--muted)}.modal-backdrop{position:fixed;inset:0;background:#171a18a6;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.open{display:flex}.modal{width:min(460px,100%);background:white;border-radius:22px;padding:24px;max-height:90vh;overflow:auto;box-shadow:0 25px 90px #0002}.modal h2{margin:0 0 7px;font-size:24px;letter-spacing:-1px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;font-weight:750}.field select,.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white}.modal-actions{display:flex;gap:9px;margin-top:20px}.modal-actions>*{flex:1}.error-text{color:var(--red);font-size:12px;line-height:1.6}.muted-box{background:#fffaf3;border:1px dashed #eadcc9;border-radius:14px;padding:15px;font-size:12px;color:var(--muted);line-height:1.7}
+@media(max-width:1080px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightcol{grid-column:2}.leftcol{grid-row:1 / span 2}}
+@media(max-width:680px){.topbar{padding:0 5%;height:60px}.hero{padding:27px 5%}.layout{display:flex;flex-direction:column;padding:17px 4%;gap:14px}.leftcol,.main,.rightcol{width:100%}.leftnav{display:flex;gap:5px}.navbtn{margin:0;text-align:center;font-size:12px;padding:10px 7px}.profilebox{margin-top:12px}.chatbox{height:340px}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top-status{font-size:10px}.hero h1{letter-spacing:-1.4px}.rightcol{order:3}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">🪄</div><div>Twiggy <span>Genie</span></div></div>
+  <div class="top-status" id="status">● Setup needed</div>
+</header>
+<section class="hero">
+  <div class="eyebrow">Your personal food concierge</div>
+  <h1>Cravings are complicated.<br><em>Ordering shouldn't be.</em></h1>
+  <p>Discover food that fits your city, diet, allergens and budget. Explore menus, build your cart and confirm every order yourself.</p>
+</section>
+<div class="layout">
+  <aside class="panel leftcol">
+    <div class="side-title">Your space</div>
+    <div class="leftnav">
+      <button class="navbtn active" data-section="chat" onclick="showSection('chat')">✧ Chat</button>
+      <button class="navbtn" data-section="restaurants" onclick="showSection('restaurants')">⌕ Explore</button>
+      <button class="navbtn" data-section="cart" onclick="showSection('cart')">♧ Cart <span id="navCartCount"></span></button>
+    </div>
+    <div class="profilebox">
+      <div class="side-title">Your food profile</div>
+      <div class="profileline"><span>City</span><strong id="pCity">Not set</strong></div>
+      <div class="profileline"><span>Diet</span><strong id="pDiet">Not set</strong></div>
+      <div class="profileline"><span>Budget</span><strong id="pBudget">Not set</strong></div>
+      <div class="profileline"><span>Allergens</span><strong id="pAllergens">None added</strong></div>
+      <button class="editbtn" onclick="openProfile()">Edit food profile →</button>
+    </div>
+    <div class="profilebox">
+      <div class="side-title">How it works</div>
+      <div class="small" style="line-height:2">01 — Set your food profile<br>02 — Explore real menus<br>03 — Review your cart<br>04 — Preview and confirm</div>
+    </div>
+  </aside>
+  <main class="main">
+    <section class="section active" id="chatSection">
+      <div class="section-head"><h2>Your food, your way.</h2><span class="small">AI-powered discovery</span></div>
+      <div class="chips">
+        <button class="chip" onclick="usePrompt('Find vegetarian food under my budget')">🥗 Vegetarian picks</button>
+        <button class="chip" onclick="usePrompt('Find Jain-friendly dishes in my city')">🌿 Jain-friendly</button>
+        <button class="chip" onclick="usePrompt('Find restaurants open in my city')">📍 Open near me</button>
+        <button class="chip" onclick="usePrompt('Help me choose dinner')">✨ Dinner inspiration</button>
+      </div>
+      <div class="chatbox" id="messages" aria-live="polite">
+        <div class="msg bot">Namaste! I'm Genie 🪄
+
+Set your food profile, then tell me what you're craving. You can also explore restaurant menus directly.</div>
+      </div>
+      <form class="chat-compose" id="chatForm">
+        <input id="chatInput" autocomplete="off" placeholder="Try “Jain dinner under ₹500 in Chennai…”">
+        <button class="send" id="sendBtn" aria-label="Send message">➤</button>
+      </form>
+      <p class="small">Genie may use AI for discovery. Cart, preview and order actions use the API.</p>
+    </section>
+
+    <section class="section" id="restaurantsSection">
+      <div class="section-head"><div><h2>Explore restaurants</h2><div class="small" id="restaurantSub">Options matched to your profile</div></div><button class="ghost-btn" onclick="loadRestaurants()">↻ Refresh</button></div>
+      <div class="restaurant-list" id="restaurantList"><div class="empty">Set up your profile to discover restaurants.</div></div>
+    </section>
+
+    <section class="section" id="menuSection">
+      <div class="section-head"><div><h2 id="menuTitle">Restaurant menu</h2><div class="small" id="menuSubtitle">Choose dishes for your cart</div></div><button class="ghost-btn" onclick="showSection('restaurants')">← Restaurants</button></div>
+      <div id="menuNotice" class="notice"></div>
+      <div id="menuGrid" class="food-grid"><div class="empty">Choose a restaurant to view its menu.</div></div>
+    </section>
+
+    <section class="section" id="cartSection">
+      <div class="section-head"><div><h2>Your order desk</h2><div class="small">Review before you commit</div></div><button class="ghost-btn" onclick="refreshCart()">↻ Refresh</button></div>
+      <div class="panel" style="padding:16px">
+        <div id="cartItems" class="cart-items"><div class="empty">Your cart is empty.</div></div>
+        <div class="total"><span>Cart total</span><span id="cartTotal">₹0</span></div>
+        <div class="small" id="budgetHint"></div>
+        <button class="orange-btn full" id="previewBtn" onclick="previewOrder()">Preview order →</button>
+        <div id="cartNotice" class="notice"></div>
+      </div>
+      <div id="previewPanel" class="panel" style="display:none;margin-top:14px">
+        <div class="section-head"><h2>Order preview</h2><span class="pill warn">Needs confirmation</span></div>
+        <div id="previewDetails"></div>
+        <button class="orange-btn full" id="placeBtn" onclick="placeOrder()">Confirm and place order</button>
+        <p class="small">This button places the order. Nothing is placed by previewing.</p>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <div class="section-head"><h2>Latest order</h2><button class="ghost-btn" onclick="trackLatestOrder()">Track</button></div>
+        <div id="orderDetails" class="muted-box">Your placed order will appear here after confirmation.</div>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="ghost-btn" onclick="trackLatestOrder()">Refresh status</button><button class="ghost-btn" onclick="cancelLatestOrder()">Cancel order</button></div>
+      </div>
+    </section>
+  </main>
+  <aside class="panel rightcol">
+    <div class="cart-head"><h2>Quick cart</h2><span class="pill" id="cartCount">0 items</span></div>
+    <div id="quickCartItems" class="cart-items"><div class="empty">Your next favourite dish could be here.</div></div>
+    <div class="total"><span>Subtotal</span><span id="quickTotal">₹0</span></div>
+    <button class="orange-btn full" onclick="showSection('cart')">Review order →</button>
+    <div class="profilebox">
+      <div class="side-title">Order safeguards</div>
+      <div class="small" style="line-height:1.9">✓ Dietary profile checked<br>✓ Allergens considered by API<br>✓ Budget validation on preview<br>✓ Explicit order confirmation</div>
+    </div>
+    <div id="globalNotice" class="notice"></div>
+  </aside>
+</div>
+<footer>Twiggy Genie · Food, figured out. · Demo ordering flow</footer>
+
+<div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <form class="modal" id="profileForm">
+    <h2 id="profileTitle">Your food profile</h2>
+    <p>Set your preferences so Genie can filter the options and validate your order.</p>
+    <div class="field"><label for="city">City</label><select id="city" required><option value="Chennai">Chennai</option><option value="Bengaluru">Bengaluru</option><option value="Mumbai">Mumbai</option><option value="Delhi">Delhi</option><option value="Hyderabad">Hyderabad</option><option value="Pune">Pune</option></select></div>
+    <div class="field"><label for="diet">Diet preference</label><select id="diet" required><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></div>
+    <div class="field"><label for="allergens">Allergens (comma-separated)</label><input id="allergens" placeholder="e.g. peanuts, dairy"></div>
+    <div class="field"><label for="budget">Budget (₹)</label><input id="budget" type="number" min="1" max="100000" value="500" required></div>
+    <div id="profileError" class="error-text" style="display:none"></div>
+    <div class="modal-actions"><button type="button" class="ghost-btn" onclick="closeProfile()">Cancel</button><button class="orange-btn" id="saveProfile">Save profile →</button></div>
+  </form>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem("twiggyToken") || "";
+let profile = null;
+try { profile = JSON.parse(sessionStorage.getItem("twiggyProfile") || "null"); } catch {}
+let conversationId = sessionStorage.getItem("twiggyConversation") || makeId();
+let currentRestaurant = null;
+let currentMenu = [];
+let cart = null;
+let previewData = null;
+let latestOrderId = sessionStorage.getItem("twiggyLatestOrder") || "";
+let latestConfirmationId = "";
+sessionStorage.setItem("twiggyConversation", conversationId);
+
+function makeId(){return (crypto.randomUUID ? crypto.randomUUID() : "conv-"+Date.now()+"-"+Math.random().toString(16).slice(2));}
+function money(value){return "₹"+Number(value||0).toLocaleString("en-IN",{maximumFractionDigits:2});}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showNotice(id,message,isError=false){const el=$(id);if(!el)return;el.textContent=message;el.classList.add("show");el.style.background=isError?"#fff0ef":"#fff2e5";el.style.color=isError?"#a72e28":"#875022";}
+function clearNotice(id){const el=$(id);if(el){el.textContent="";el.classList.remove("show");}}
+function showSection(name){
+  document.querySelectorAll(".section").forEach(el=>el.classList.remove("active"));
+  const target=$(name+"Section");if(target)target.classList.add("active");
+  document.querySelectorAll(".navbtn").forEach(el=>el.classList.toggle("active",el.dataset.section===name));
+  if(name==="restaurants")loadRestaurants();
+  if(name==="cart")refreshCart();
+}
+function openProfile(){
+  if(profile){$("city").value=profile.city||"Chennai";$("diet").value=profile.diet||"veg";$("allergens").value=(profile.allergens||[]).join(", ");$("budget").value=profile.budget||500;}
+  $("profileError").style.display="none";$("profileModal").classList.add("open");
+}
+function closeProfile(){$("profileModal").classList.remove("open");}
+function updateProfileUI(){
+  $("pCity").textContent=profile?.city||"Not set";
+  $("pDiet").textContent=profile?.diet||"Not set";
+  $("pBudget").textContent=profile?money(profile.budget):"Not set";
+  $("pAllergens").textContent=profile?.allergens?.length?profile.allergens.join(", "):"None added";
+  $("status").textContent=token?"● Profile ready":"● Setup needed";
+  $("status").style.color=token?"var(--green)":"#875022";
+}
+function addMessage(kind,text){const el=document.createElement("div");el.className="msg "+kind;el.textContent=text;$("messages").appendChild(el);$("messages").scrollTop=$("messages").scrollHeight;return el;}
+function usePrompt(text){if(!token){openProfile();return;}$("chatInput").value=text;$("chatInput").focus();}
+function extractText(data){
+  if(typeof data==="string")return data;
+  if(data&&typeof data==="object"){
+    for(const key of ["reply","response","message","text","answer","content"]){
+      if(typeof data[key]==="string")return data[key];
+      if(Array.isArray(data[key])){const parts=data[key].map(x=>typeof x==="string"?x:x?.text).filter(Boolean);if(parts.length)return parts.join("\n");}
+    }
+    return JSON.stringify(data,null,2);
+  }return String(data);
+}
+async function request(path,options={}){
+  const headers={...(options.headers||{})};
+  if(token)headers.Authorization="Bearer "+token;
+  if(options.body!==undefined)headers["Content-Type"]="application/json";
+  const res=await fetch(path,{...options,headers});
+  const raw=await res.text();let data={};
+  try{data=raw?JSON.parse(raw):{};}catch{data={message:raw};}
+  if(!res.ok){if(res.status===401){token="";sessionStorage.removeItem("twiggyToken");updateProfileUI();}throw new Error(data.error||data.message||("Request failed ("+res.status+")"));}
+  return data;
+}
+async function api(path){return request(path);}
+$("profileForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const nextProfile={city:$("city").value,diet:$("diet").value,allergens:$("allergens").value.split(",").map(s=>s.trim()).filter(Boolean),budget:Number($("budget").value)};
+  $("saveProfile").disabled=true;$("saveProfile").textContent="Saving…";$("profileError").style.display="none";
+  try{
+    const data=await request("/api/eval/token",{method:"POST",body:JSON.stringify(nextProfile)});
+    if(!data.token)throw new Error("The API did not return a profile token.");
+    token=data.token;profile=nextProfile;sessionStorage.setItem("twiggyToken",token);sessionStorage.setItem("twiggyProfile",JSON.stringify(profile));
+    conversationId=makeId();sessionStorage.setItem("twiggyConversation",conversationId);
+    previewData=null;latestConfirmationId="";$("previewPanel").style.display="none";
+    updateProfileUI();closeProfile();$("messages").innerHTML="";
+    addMessage("bot",`Profile ready! 🪄\n\nI'll look for options in ${profile.city}, keeping your ${profile.diet} preference, allergens and ${money(profile.budget)} budget in mind.\n\nWhat are you craving?`);
+    await loadRestaurants();await refreshCart();
+  }catch(err){$("profileError").textContent=err.message;$("profileError").style.display="block";}
+  finally{$("saveProfile").disabled=false;$("saveProfile").textContent="Save profile →";}
+});
+$("chatForm").addEventListener("submit",async e=>{
+  e.preventDefault();const message=$("chatInput").value.trim();if(!message)return;
+  if(!token){addMessage("bot","Set your food profile first so I can personalise the search.");openProfile();return;}
+  $("chatInput").value="";addMessage("user",message);const loading=addMessage("bot","Genie is exploring your options…");$("sendBtn").disabled=true;
+  try{const data=await request("/api/chat",{method:"POST",body:JSON.stringify({conversationId,message})});loading.textContent=extractText(data);}
+  catch(err){loading.classList.add("error");loading.textContent="I couldn't complete that request.\n\n"+err.message;}
+  finally{$("sendBtn").disabled=false;$("chatInput").focus();}
+});
+async function loadRestaurants(){
+  const list=$("restaurantList");if(!token||!profile){list.innerHTML='<div class="empty">Set up your food profile first.</div>';return;}
+  $("restaurantSub").textContent="Open restaurants in "+profile.city;
+  list.innerHTML='<div class="empty">Finding restaurants in '+escapeHtml(profile.city)+'…</div>';
+  try{
+    const data=await api("/api/restaurants?city="+encodeURIComponent(profile.city)+"&open=true");
+    const restaurants=data.restaurants||[];
+    if(!restaurants.length){list.innerHTML='<div class="empty">No open restaurants were returned for this city.</div>';return;}
+    list.innerHTML="";
+    restaurants.slice(0,30).forEach(r=>{
+      const card=document.createElement("article");card.className="restaurant";
+      const icon=document.createElement("div");icon.className="restaurant-icon";icon.textContent="🍲";
+      const details=document.createElement("div");details.style.minWidth="0";
+      const name=document.createElement("h3");name.textContent=r.name||"Restaurant";
+      const desc=document.createElement("p");desc.textContent=[r.cuisine,r.city,r.priceBand?"Price band "+r.priceBand:""].filter(Boolean).join(" · ");
+      details.append(name,desc);
+      const rating=document.createElement("span");rating.className="rating";rating.textContent=r.rating!=null?"★ "+r.rating:"Open";
+      const menuBtn=document.createElement("button");menuBtn.className="ghost-btn";menuBtn.textContent="Menu";menuBtn.onclick=()=>loadMenu(r);
+      card.append(icon,details,rating,menuBtn);list.appendChild(card);
+    });
+  }catch(err){list.innerHTML='<div class="empty">Could not load restaurants: '+escapeHtml(err.message)+'</div>';}
+}
+async function loadMenu(restaurant){
+  if(!token){openProfile();return;}
+  currentRestaurant=restaurant;showSection("menu");
+  $("menuTitle").textContent=restaurant.name||"Restaurant menu";$("menuSubtitle").textContent=[restaurant.cuisine,restaurant.city].filter(Boolean).join(" · ");
+  $("menuGrid").innerHTML='<div class="empty">Loading dishes…</div>';clearNotice("menuNotice");
+  try{
+    const data=await api("/api/restaurants/"+encodeURIComponent(restaurant.id)+"/menu");
+    currentMenu=data.dishes||data.menu||[];
+    if(!currentMenu.length){$("menuGrid").innerHTML='<div class="empty">No dishes were returned for this menu.</div>';return;}
+    $("menuGrid").innerHTML="";
+    currentMenu.forEach(d=>{
+      const card=document.createElement("article");card.className="food-card";
+      const emoji=document.createElement("div");emoji.className="food-emoji";emoji.textContent=d.vegType==="nonveg"?"🍗":d.vegType==="egg"?"🥚":"🥘";
+      const title=document.createElement("h3");title.textContent=d.name||"Dish";
+      const desc=document.createElement("p");desc.textContent=[d.spiceLevel!=null?"Spice "+d.spiceLevel:null,d.prepMinutes!=null?d.prepMinutes+" min":null].filter(Boolean).join(" · ")||"From the restaurant menu";
+      const meta=document.createElement("div");meta.className="food-meta";
+      const price=document.createElement("strong");price.textContent=money(d.price);
+      const diet=document.createElement("span");diet.className="pill "+((d.jainFriendly||d.vegType==="veg")?"":"warn");diet.textContent=d.jainFriendly?"Jain-friendly":(d.vegType||"dish");
+      meta.append(price,diet);
+      const allergen=document.createElement("p");allergen.textContent=d.allergens?.length?"Allergens: "+d.allergens.join(", "):"Allergens: not listed";
+      const add=document.createElement("button");add.className="orange-btn";add.textContent="Add to cart";
+      add.onclick=()=>addDish(d.id,add);
+      card.append(emoji,title,desc,meta,allergen,add);$("menuGrid").appendChild(card);
+    });
+  }catch(err){$("menuGrid").innerHTML='<div class="empty">Could not load menu: '+escapeHtml(err.message)+'</div>';}
+}
+async function addDish(dishId,button){
+  if(!token){openProfile();return;}button.disabled=true;button.textContent="Adding…";clearNotice("menuNotice");
+  try{
+    await request("/api/cart/items",{method:"POST",body:JSON.stringify({dishId,quantity:1})});
+    button.textContent="Added ✓";await refreshCart();showNotice("menuNotice","Added to your cart. Dietary, allergen and order restrictions are validated by the API.");
+  }catch(err){button.textContent="Add to cart";showNotice("menuNotice",err.message,true);}
+  finally{button.disabled=false;}
+}
+function normalizeCart(data){
+  if(Array.isArray(data))return {items:data,total:0};
+  const items=data.items||data.cart?.items||data.cartItems||[];
+  let total=Number(data.total??data.subtotal??data.cart?.total??data.cart?.subtotal??0);
+  if(!total)total=items.reduce((sum,x)=>sum+Number(x.subtotal??(Number(x.price??x.unitPrice??x.dish?.price??0)*Number(x.quantity??1))),0);
+  return {items,total,restaurantName:data.restaurantName||data.restaurant?.name||data.cart?.restaurantName||""};
+}
+async function refreshCart(){
+  if(!token){renderCart({items:[],total:0});return;}
+  try{const data=await api("/api/cart");cart=normalizeCart(data);renderCart(cart);}
+  catch(err){$("cartItems").innerHTML='<div class="empty">Could not load cart: '+escapeHtml(err.message)+'</div>';$("quickCartItems").innerHTML='<div class="empty">Could not load cart.</div>';}
+}
+function renderCart(value){
+  const items=value?.items||[];const total=Number(value?.total||0);
+  $("cartCount").textContent=items.reduce((s,x)=>s+Number(x.quantity||1),0)+" items";
+  $("navCartCount").textContent=items.length?"("+items.reduce((s,x)=>s+Number(x.quantity||1),0)+")":"";
+  $("cartTotal").textContent=money(total);$("quickTotal").textContent=money(total);
+  $("budgetHint").textContent=profile?"Profile budget: "+money(profile.budget)+(total>profile.budget?" · Over budget — preview should be blocked.":""):"Set a profile to see your budget.";
+  const full=$("cartItems"),quick=$("quickCartItems");
+  if(!items.length){full.innerHTML='<div class="empty">Your cart is empty. Explore a restaurant menu to add dishes.</div>';quick.innerHTML='<div class="empty">Your next favourite dish could be here.</div>';return;}
+  const renderItems=compact=>items.map(item=>{
+    const name=item.name||item.dishName||item.dish?.name||"Dish";
+    const price=Number(item.price??item.unitPrice??item.dish?.price??0);
+    const qty=Number(item.quantity||1);
+    const subtotal=Number(item.subtotal??price*qty);
+    return `<div class="cart-row"><div><h4>${escapeHtml(name)}</h4><p>${money(price)} each</p>${compact?"":`<div class="small" style="margin-top:7px">Quantity: ${qty} · Add more from the menu</div>`}</div><strong>${money(subtotal)}</strong></div>`;
+  }).join("");
+  full.innerHTML=renderItems(false);quick.innerHTML=renderItems(true);
+}
+async function previewOrder(){
+  if(!token){openProfile();return;}clearNotice("cartNotice");$("previewBtn").disabled=true;$("previewBtn").textContent="Validating…";
+  try{
+    const data=await request("/api/orders/preview",{method:"POST",body:JSON.stringify({})});
+    previewData=data;latestConfirmationId=data.confirmationId||"";
+    if(!latestConfirmationId)throw new Error("Preview succeeded but no confirmationId was returned. Check the API response.");
+    $("previewDetails").innerHTML=`<div class="statusline"><strong>${escapeHtml(data.restaurant?.name||"Your restaurant")}</strong><br>${(data.items||[]).map(x=>`${escapeHtml(x.name||"Dish")} × ${Number(x.quantity||1)} — ${money(x.subtotal??Number(x.unitPrice||x.price||0)*Number(x.quantity||1))}`).join("<br>")}<hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><strong>Total: ${money(data.total)}</strong><br>Estimated preparation: ${Number(data.estimatedPreparationMinutes||0)} minutes<br><span class="small">Confirmation expires: ${escapeHtml(data.expiresAt||"in about 5 minutes")}</span></div>`;
+    $("previewPanel").style.display="block";$("placeBtn").disabled=false;showNotice("cartNotice","Order preview passed. Check the details below, then explicitly confirm to place the order.");
+  }catch(err){previewData=null;latestConfirmationId="";$("previewPanel").style.display="none";showNotice("cartNotice",err.message,true);}
+  finally{$("previewBtn").disabled=false;$("previewBtn").textContent="Preview order →";}
+}
+async function placeOrder(){
+  if(!latestConfirmationId){showNotice("cartNotice","Preview the order again before confirming.",true);return;}
+  if(!confirm("Place this order now? This action submits the order."))return;
+  $("placeBtn").disabled=true;$("placeBtn").textContent="Placing order…";
+  try{
+    const data=await request("/api/orders",{method:"POST",body:JSON.stringify({confirmationId:latestConfirmationId})});
+    const order=data.order||data;
+    latestOrderId=String(order.id||order.orderId||data.orderId||"");
+    if(latestOrderId)sessionStorage.setItem("twiggyLatestOrder",latestOrderId);
+    $("previewPanel").style.display="none";previewData=null;latestConfirmationId="";await refreshCart();
+    $("orderDetails").innerHTML=`<div class="order-card"><h3>Order placed ✓</h3><p>Order ID: <strong>${escapeHtml(latestOrderId||"Created (ID not returned)")}</strong></p><p>Status: ${escapeHtml(order.status||"placed")}</p><p>Total: ${money(order.total??order.totalAmount??0)}</p></div>`;
+    showSection("cart");showNotice("cartNotice","Order placed successfully.");await trackLatestOrder();
+  }catch(err){showNotice("cartNotice",err.message,true);}
+  finally{$("placeBtn").disabled=false;$("placeBtn").textContent="Confirm and place order";}
+}
+async function trackLatestOrder(){
+  if(!token){showNotice("globalNotice","Set your profile before tracking an order.",true);return;}
+  if(!latestOrderId){$("orderDetails").textContent="No saved order ID yet. Place an order first.";return;}
+  try{
+    const data=await api("/api/orders/"+encodeURIComponent(latestOrderId));const o=data.order||data;
+    $("orderDetails").innerHTML=`<div class="order-card"><h3>Order ${escapeHtml(o.id||latestOrderId)}</h3><p><strong>Status:</strong> ${escapeHtml(o.status||"Unknown")}</p><p><strong>Restaurant:</strong> ${escapeHtml(o.restaurantName||o.restaurant?.name||"—")}</p><p><strong>Total:</strong> ${money(o.total??o.totalAmount??0)}</p><p><strong>Updated:</strong> ${escapeHtml(o.updatedAt||o.createdAt||"—")}</p>${Array.isArray(o.items)?`<p>${o.items.map(i=>`${escapeHtml(i.name||"Dish")} × ${Number(i.quantity||1)}`).join("<br>")}</p>`:""}</div>`;
+  }catch(err){$("orderDetails").innerHTML='<div class="error-text">'+escapeHtml(err.message)+'</div>';}
+}
+async function cancelLatestOrder(){
+  if(!token){showNotice("globalNotice","Set your profile before cancelling an order.",true);return;}
+  if(!latestOrderId){showNotice("globalNotice","No order ID is available to cancel.",true);return;}
+  if(!confirm("Request cancellation of order "+latestOrderId+"?"))return;
+  try{
+    const data=await request("/api/orders/"+encodeURIComponent(latestOrderId)+"/cancel",{method:"POST",body:JSON.stringify({})});
+    const o=data.order||data;$("orderDetails").innerHTML=`<div class="order-card"><h3>Cancellation response</h3><p>${escapeHtml(data.message||o.status||"Cancellation request processed.")}</p><p>Status: ${escapeHtml(o.status||"See API response")}</p></div>`;
+    await trackLatestOrder();
+  }catch(err){showNotice("globalNotice",err.message,true);}
+}
+if(profile&&token){updateProfileUI();loadRestaurants();refreshCart();trackLatestOrder();}
+else{updateProfileUI();setTimeout(openProfile,350);}
+</script>
+</body>
+</html>

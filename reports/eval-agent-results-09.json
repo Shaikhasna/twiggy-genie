@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-27T12:05:33.935Z",
+  "summary": {
+    "evaluatedIntents": 1,
+    "passed": 1,
+    "failed": 0,
+    "unsupported": 0,
+    "totalToolCalls": 4,
+    "averageLatencyMs": 6704.41,
+    "modelCost": "Not measured; check Gemini usage and billing separately."
+  },
+  "results": [
+    {
+      "id": 9,
+      "intent": "jain food, gluten free",
+      "status": "passed",
+      "latencyMs": 6704.41,
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "status": "passed",
+          "details": "Verified Jeera Rice, Jeera Rice (Large), Jeera Rice (Special), Millet Khichdi, Millet Khichdi (Large), Millet Khichdi (Regular), Millet Khichdi (Regular), Millet Khichdi (Special), Quinoa Salad, Quinoa Salad (Large), Quinoa Salad (Large), Quinoa Salad (Regular), Quinoa Salad (Regular) against Jain menu metadata."
+        },
+        {
+          "name": "no_allergen",
+          "status": "passed",
+          "details": "Checked 3 recommended dishes against the profile allergen metadata."
+        }
+      ],
+      "reply": "Here are some Jain-friendly and gluten-free dish recommendations from open restaurants in Delhi:\n\n1. **Jeera Rice** (from *Tadka Express 33*)\n   - **Why it fits:** Jain-friendly, gluten-free, and contains no allergens.\n2. **Millet Khichdi** (from *Tadka Co 57*)\n   - **Why it fits:** Jain-friendly, gluten-free, and free of major allergens.\n3. **Quinoa Salad** (from *Tadka Co 57*)\n   - **Why it fits:** Jain-friendly and gluten-free (contains tree nuts)."
+    }
+  ]
+}
