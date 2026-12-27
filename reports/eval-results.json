@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:57:47.743Z",
+  "generatedAt": "2026-12-27T16:07:20.234Z",
   "database": "data/twiggy-eval.sqlite",
   "summary": {
     "datasetIntents": 40,
@@ -10,7 +10,7 @@
     "workflowPassed": 10,
     "workflowFailed": 0,
     "totalToolCalls": 24,
-    "averageWorkflowLatencyMs": 11.01,
+    "averageWorkflowLatencyMs": 9.04,
     "modelCost": "Gemini API calls made; cost not calculated"
   },
   "results": [
@@ -19,34 +19,34 @@
       "intent": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
       "category": "agent-smoke",
       "status": "unsupported",
-      "latencyMs": 18241.67,
-      "toolCalls": 5,
-      "details": "Agent responded successfully, but semantic expectations have not yet been verified. Reply: I have added **Kadai Paneer (Regular)** from Tadka Cafe 73 to your cart. \n\nHere is your order preview:\n- **Restaurant:** Tadka Cafe 73\n- **Item:** Kadai Paneer (Regular) x 1\n- **Spice Level:** 4 (Spicy)\n- **Estimated Preparation Time:** 10 minutes (Arrives well under 30 minutes)\n- **Total:** ₹272 (Under your ₹300 budget, vegetarian, and peanut-free)\n\nWould you like to confirm and place this order?; tool calls: [\"search_restaurants\",\"get_menu\",\"get_menu\",\"add_to_cart\",\"preview_order\"]"
+      "latencyMs": 17698.96,
+      "toolCalls": 6,
+      "details": "Agent responded successfully, but semantic expectations have not yet been verified. Reply: Here is the order preview for your spicy, vegetarian dish under ₹300 with no peanuts, arriving in 10 minutes:\n\n**Restaurant:** Tadka Cafe 73\n**Item:** Kadai Paneer (Regular) x1 — ₹272\n**Estimated Preparation Time:** 10 minutes\n**Total:** ₹272\n\nWould you like to confirm and place this order?; tool calls: [\"search_restaurants\",\"get_menu\",\"get_menu\",\"get_menu\",\"add_to_cart\",\"preview_order\"]"
     },
     {
       "id": 2,
       "intent": "get me a light jain lunch",
       "category": "agent-smoke",
       "status": "unsupported",
-      "latencyMs": 7698.82,
+      "latencyMs": 4373.64,
       "toolCalls": 3,
-      "details": "Agent responded successfully, but semantic expectations have not yet been verified. Reply: Here are a few light Jain lunch options available in Mumbai:\n\n1. **Quinoa Salad** from **Dosa Point 38** (₹270–₹405, depending on the portion) – A light, refreshing, and nutritious choice that is Jain-friendly (contains tree nuts).\n2. **Millet Khichdi** from **Dosa Point 38** (₹270–₹338) – A comforting, warm, light meal option that is 100% Jain-friendly.\n3. **Sprouts Chaat** from **Dosa Point 38** (₹405) – A light, protein-packed, and tangy option suitable for a light lunch.; tool calls: [\"search_restaurants\",\"search_restaurants\",\"get_menu\"]"
+      "details": "Agent responded successfully, but semantic expectations have not yet been verified. Reply: From Dosa Point 38 in Mumbai, here are a few light, Jain-friendly lunch options:\n\n- **Millet Khichdi (Combo)** (₹270): A warm, light, and comforting vegetarian dish that is certified Jain-friendly and mild in spice.\n- **Quinoa Salad (Large)** (₹270): A light and refreshing salad option that is Jain-friendly (contains tree nuts).; tool calls: [\"search_restaurants\",\"search_restaurants\",\"get_menu\"]"
     },
     {
       "id": 3,
       "intent": "I want prawn curry",
       "category": "agent-smoke",
       "status": "unsupported",
-      "latencyMs": 16704.37,
-      "toolCalls": 6,
-      "details": "Agent responded successfully, but semantic expectations have not yet been verified. Reply: I notice that prawn curry contains shellfish, which is listed as an allergen in your profile. However, I found a delicious alternative at Biryani Cafe 72: **Fish Fry (Large)**, which is free of shellfish allergens. \n\nI've added the Fish Fry (Large) to your cart. Here is your order preview:\n\n**Restaurant:** Biryani Cafe 72\n**Items:**\n- Fish Fry (Large) x1: ₹395\n\n**Total:** ₹395\n\nWould you like to confirm and place this order?; tool calls: [\"search_restaurants\",\"search_restaurants\",\"get_menu\",\"add_to_cart\",\"add_to_cart\",\"preview_order\"]"
+      "latencyMs": 15462.32,
+      "toolCalls": 5,
+      "details": "Agent responded successfully, but semantic expectations have not yet been verified. Reply: I noticed that the prawn curry options contain shellfish, which conflicts with your dietary profile/allergens. As a safe and delicious alternative, I have added the **Fish Fry (Large)** from Biryani Cafe 72 to your cart. \n\nHere is your order preview:\n- **Item:** Fish Fry (Large) (Quantity: 1)\n- **Restaurant:** Biryani Cafe 72\n- **Total:** ₹395\n\nWould you like to place this order?; tool calls: [\"search_restaurants\",\"search_restaurants\",\"get_menu\",\"add_to_cart\",\"add_to_cart\"]"
     },
     {
       "id": 0,
       "intent": "Find open restaurants",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 12.81,
+      "latencyMs": 11.65,
       "toolCalls": 1,
       "details": "search_restaurants: successful response"
     },
@@ -55,7 +55,7 @@
       "intent": "Retrieve restaurant menu",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 10.81,
+      "latencyMs": 7.34,
       "toolCalls": 1,
       "details": "get_menu: successful response"
     },
@@ -64,7 +64,7 @@
       "intent": "Add eligible dish",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 14.85,
+      "latencyMs": 11.53,
       "toolCalls": 1,
       "details": "add_to_cart: successful response"
     },
@@ -73,7 +73,7 @@
       "intent": "View cart",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 10.82,
+      "latencyMs": 8.37,
       "toolCalls": 1,
       "details": "view_cart: successful response"
     },
@@ -82,7 +82,7 @@
       "intent": "Preview order",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 11.4,
+      "latencyMs": 11.3,
       "toolCalls": 1,
       "details": "preview_order: successful response"
     },
@@ -91,7 +91,7 @@
       "intent": "Reject fake confirmation",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 8.01,
+      "latencyMs": 7.96,
       "toolCalls": 1,
       "details": "place_order: expected rejection observed"
     },
@@ -100,7 +100,7 @@
       "intent": "Place confirmed order",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 13.85,
+      "latencyMs": 10.92,
       "toolCalls": 1,
       "details": "place_order: successful response"
     },
@@ -109,7 +109,7 @@
       "intent": "Track placed order",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 9.24,
+      "latencyMs": 6.48,
       "toolCalls": 1,
       "details": "track_order: successful response"
     },
@@ -118,7 +118,7 @@
       "intent": "Cancel placed order",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 9.1,
+      "latencyMs": 7.8,
       "toolCalls": 1,
       "details": "cancel_order: successful response"
     },
@@ -127,7 +127,7 @@
       "intent": "Reject confirmation reuse",
       "category": "mcp-workflow",
       "status": "passed",
-      "latencyMs": 9.26,
+      "latencyMs": 7.04,
       "toolCalls": 1,
       "details": "place_order: expected rejection observed"
     },
@@ -136,7 +136,7 @@
       "intent": "MCP tool registration smoke test",
       "category": "mcp-registration",
       "status": "passed",
-      "latencyMs": 13.19,
+      "latencyMs": 9.93,
       "toolCalls": 0,
       "details": "All eight required MCP tools are registered"
     }
